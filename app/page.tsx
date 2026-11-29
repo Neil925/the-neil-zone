@@ -1,19 +1,25 @@
-import { Button } from "@/components/ui/button"
+import { headers } from "next/headers"
+import ServiceGrid from "@/components/service-grid"
 
-export default function Page() {
+export default async function Page() {
+  const headersList = await headers()
+  // nginx computes this from the TCP peer address (see docs/lan-detection.md) —
+  // clients cannot forge it. No nginx in dev, so treat dev as LAN.
+  const isLan =
+    headersList.get("x-client-is-lan") === "1" ||
+    process.env.NODE_ENV === "development"
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
+    <div>
+      <h1 className="text-3xl font-bold">The Neil Zone</h1>
+      <p className="mb-2 text-lg text-muted-foreground">
+        All things hosted on{" "}
+        <span className="cursor-pointer text-blue-700 underline">
+          theneil.zone
+        </span>
+        .
+      </p>
+      <ServiceGrid showLanOnly={isLan} />
     </div>
   )
 }

@@ -1,0 +1,24 @@
+import type { Service } from "@/lib/services"
+import { Card, CardHeader, CardTitle, CardDescription } from "./ui/card"
+
+interface ServiceCardProps {
+  service: Service
+}
+
+export default function ServiceCard({ service }: ServiceCardProps) {
+  return (
+    <a href={service.url}>
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-xl font-bold">{service.name}</CardTitle>
+          <CardDescription>
+            <p className="text-md font-bold text-blue-700 underline">
+              {service.url}
+            </p>
+            <p className="text-md">{service.description}</p>
+          </CardDescription>
+        </CardHeader>
+      </Card>
+    </a>
+  )
+}
