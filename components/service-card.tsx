@@ -1,5 +1,12 @@
 import type { Service } from "@/lib/services"
-import { Card, CardHeader, CardTitle, CardDescription } from "./ui/card"
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardAction,
+} from "./ui/card"
+import StatusDot from "./status-dot"
 
 interface ServiceCardProps {
   service: Service
@@ -11,11 +18,12 @@ export default function ServiceCard({ service }: ServiceCardProps) {
       <Card>
         <CardHeader>
           <CardTitle className="text-xl font-bold">{service.name}</CardTitle>
+          <CardAction>
+            <StatusDot status={service.status} />
+          </CardAction>
           <CardDescription>
-            <p className="text-md font-bold text-blue-700 underline">
-              {service.url}
-            </p>
-            <p className="text-md">{service.description}</p>
+            <p className="font-bold text-blue-700 underline">{service.url}</p>
+            <p>{service.description}</p>
           </CardDescription>
         </CardHeader>
       </Card>

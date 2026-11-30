@@ -1,5 +1,14 @@
 import type { NextConfig } from "next"
+import createMdx from "@next/mdx"
 
-const nextConfig: NextConfig = {}
+const nextConfig: NextConfig = {
+  pageExtensions: ["ts", "tsx", "md", "mdx"],
+}
 
-export default nextConfig
+const withMdx = createMdx({
+  options: {
+    remarkPlugins: ["remark-gfm"],
+  },
+})
+
+export default withMdx(nextConfig)
