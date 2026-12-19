@@ -9,8 +9,8 @@ cd /opt/the-neil-zone
 exec 9>/tmp/the-neil-zone-deploy.lock
 flock -n 9
 
-git fetch --prune origin main
-git reset --hard origin/main
+git fetch --prune origin prod
+git reset --hard origin/prod
 
 npm ci
 npm run build
