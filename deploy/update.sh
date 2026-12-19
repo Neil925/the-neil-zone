@@ -17,5 +17,11 @@ npm run build
 
 /usr/bin/sudo -n /usr/bin/systemctl restart the-neil-zone.service
 
-curl -fsS --retry 5 --retry-delay 2 --retry-connrefused \
-  http://127.0.0.1:3000/ >/dev/null
+for _ in {1..10}; do
+  if curl -fsS --max-time 2 http://127.0.0.1:3000/ >/dev/null; then
+    exit 0
+  fi
+  sleep 1
+done
+echo "health check failed: http://127.0.0.1:3000/" >&2
+exit 1
