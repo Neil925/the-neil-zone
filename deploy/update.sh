@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# deploy/update.sh — the only entry point. Run by cron; also the manual deploy.
+set -euo pipefail
+
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+cd /opt/the-neil-zone
+
+exec 9>/tmp/the-neil-zone-deploy.lock
+flock -n 9
+
+git fetch --prune origin main
+git reset --hard origin/main
+
+npm ci
+npm run build
+
+/usr/bin/sudo -n /usr/bin/systemctl restart the-neil-zone.service
+
+curl -fsS --retry 5 --retry-delay 2 --retry-connrefused \
+  http://127.0.0.1:3000/ >/dev/null

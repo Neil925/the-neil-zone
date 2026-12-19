@@ -33,6 +33,11 @@ export const services: Service[] = [
     description: "Search engine proxy",
     url: "https://search.theneil.zone",
   },
+  {
+    name: "Files",
+    description: "File sharing and uploads",
+    url: "https://files.theneil.zone",
+  },
 
   // Lan only
   {
