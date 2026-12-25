@@ -83,6 +83,12 @@ export const services: Service[] = [
     lanOnly: true,
   },
   {
+    name: "iDRAC",
+    description: "Dell R730 BMC — direct link (shared LOM, not host-proxiable)",
+    url: "https://192.168.1.6",
+    lanOnly: true,
+  },
+  {
     name: "Acer Laptop Home Page",
     description: "The laptop running all my AI stuff",
     url: "http://cachyos-acer-laptop.local/",
