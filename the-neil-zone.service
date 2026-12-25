@@ -1,0 +1,28 @@
+[Unit]
+Description=The neil zone apex site NodeJS server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=theneilzone
+Group=theneilzone
+
+WorkingDirectory=/opt/the-neil-zone/
+ExecStart=/usr/bin/node /opt/the-neil-zone/node_modules/next/dist/bin/next start -H 0.0.0.0 -p 3000
+EnvironmentFile=-/opt/the-neil-zone/.env.prod
+
+Restart=always
+RestartSec=5
+
+SyslogIdentifier=theneilzone
+
+# Hardening: everything read-only except the Next cache. If Next ever needs
+# to write elsewhere, this surfaces as EROFS and the fix is another path here.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/the-neil-zone/.next/cache
+
+[Install]
+WantedBy=multi-user.target

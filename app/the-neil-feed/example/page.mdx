@@ -1,0 +1,68 @@
+export const metadata = {
+  title: "Example for MDX",
+  description: "Just an example to be followed.",
+}
+
+# Example note
+
+This file is a live demo of what MDX gives you on this site. Everything below
+is written in plain markdown — no HTML, no components — and is styled by the
+`prose` classes on the layout. Delete this page once the first real note lands.
+
+Regular text, **bold**, *italic*, `inline code`, and a
+[link to the portal](https://theneil.zone).
+
+## Lists
+
+Unordered:
+
+- One
+- Two, with a nested item:
+  - Nested
+- Three
+
+Ordered:
+
+1. First
+2. Second
+3. Third
+
+## Table
+
+| Service | Where | Notes |
+| --- | --- | --- |
+| TV | `tv.theneil.zone` | Jellyfin |
+| Requests | `requests.theneil.zone` | Jellyseerr |
+| Books | `books.theneil.zone` | Komga |
+
+## Task list
+
+- [x] Scaffold the note
+- [x] Write it
+- [ ] Add a real note and delete this one
+
+## Code
+
+```ts
+const services = ["tv", "requests", "books"]
+```
+
+```bash
+npm run dev
+```
+
+## Blockquote
+
+> Notes are MDX files under `app/the-neil-feed/`. One folder, one `page.mdx`,
+> one route. That is the whole publishing model.
+
+---
+
+### Adding a note
+
+1. Create `app/the-neil-feed/<slug>/page.mdx`.
+2. Export `metadata` with a `title` and `description`.
+3. Write the content.
+4. Rebuild and deploy.
+
+The route appears automatically; nothing else needs registering.
