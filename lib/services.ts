@@ -89,6 +89,12 @@ export const services: Service[] = [
     lanOnly: true,
   },
   {
+    name: "SMB Share",
+    description: "2TB file share on the DHSU (smbclient, files app, Finder)",
+    url: "smb://192.168.1.16/share",
+    lanOnly: true,
+  },
+  {
     name: "Acer Laptop Home Page",
     description: "The laptop running all my AI stuff",
     url: "http://cachyos-acer-laptop.local/",
